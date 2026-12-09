@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kichik bir xat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FBF9F5;
+            --card-bg: #FFFFFF;
+            --accent-blue: #1D4ED8;
+            --soft-blue: #EFF6FF;
+            --border-blue: #DBEAFE;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(219, 234, 254, 0.6) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(243, 238, 226, 0.8) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.75;
+        }
+
+        .letter-card {
+            background: var(--card-bg);
+            max-width: 540px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 44px 36px;
+            box-shadow: 
+                0 20px 40px -15px rgba(30, 58, 138, 0.08),
+                0 0 1px 1px rgba(29, 78, 216, 0.06);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #60A5FA, #1D4ED8);
+        }
+
+        .header-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--soft-blue);
+            border: 1px solid var(--border-blue);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--accent-blue);
+        }
+
+        .letter-body p {
+            font-size: 16px;
+            margin-bottom: 18px;
+            color: var(--text-dark);
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .letter-body p:nth-child(1) { animation-delay: 0.15s; }
+        .letter-body p:nth-child(2) { animation-delay: 0.3s; }
+        .letter-body p:nth-child(3) { animation-delay: 0.45s; }
+        .letter-body p:nth-child(4) { animation-delay: 0.6s; }
+        .letter-body p:nth-child(5) { animation-delay: 0.75s; margin-bottom: 0; }
+
+        .highlight {
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-blue), transparent);
+            margin: 26px 0;
+        }
+
+        .footer-note {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .letter-card {
+                padding: 32px 24px;
+                border-radius: 20px;
+            }
+            .letter-body p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="letter-card">
+        <div class="header-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+
+        <div class="letter-body">
+            <p>Oxirgi payt oʻzi gʻalatiroq boʻpqoganman, eʼtibor bermesiz.</p>
+            
+            <p>Oʻzimam tushunolmayapman, aslida ogʻirbosiq kamgap odamman.</p>
+            
+            <p>Lekin sizga yozganda oʻzimi qulayroq his qiganim uchun oshirvordim, u toʻliq ham oshiqligim tufayli emas.</p>
+            
+            <p>Lekin baribir shuncha eʼtibor qiganizga <span class="highlight">rahmat</span> degandim. Ha meni asl harakterimi hali bilmesiz, yomonman deganimas bu gap.</p>
+            
+            <p>Hoziram uxlamoqchiman, rejimim buzilib hayotimga taʼsir qildi, psixologiya ham. Agar turganimda yozgan bosez qilaman shiringuruch, boʻmasa bilgan narsami eplab ketaman.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer-note">
+            <span>Samimiyat bilan...</span>
+            <span>✦</span>
+        </div>
+    </main>
+
+</body>
+</html>
