@@ -1,172 +1,730 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kichik bir xat</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-cream: #FBF9F5;
-            --card-bg: #FFFFFF;
-            --accent-blue: #1D4ED8;
-            --soft-blue: #EFF6FF;
-            --border-blue: #DBEAFE;
-            --text-dark: #1E293B;
-            --text-muted: #64748B;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="../../../../" />
+  <title>Instagram Direct • 💙 (iroda_murodvnaa)</title>
+  <style>
+    :root {
+      --bg-app: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-incoming: #efefef;
+      --text-incoming: #000000;
+      --bg-outgoing: linear-gradient(135deg, #635bff 0%, #9b30ff 55%, #d62976 100%);
+      --bg-outgoing-solid: #3797f0;
+      --text-outgoing: #ffffff;
+      --text-primary: #000000;
+      --text-secondary: #737373;
+      --border-color: #dbdbdb;
+      --card-bg: #fafafa;
+      --reaction-bg: #ffffff;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    body.dark {
+      --bg-app: #000000;
+      --bg-header: rgba(0, 0, 0, 0.88);
+      --bg-incoming: #262626;
+      --text-incoming: #f5f5f5;
+      --bg-outgoing: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #db2777 100%);
+      --bg-outgoing-solid: #3797f0;
+      --text-outgoing: #ffffff;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a8a8a8;
+      --border-color: #262626;
+      --card-bg: #121212;
+      --reaction-bg: #262626;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
 
-        body {
-            background-color: var(--bg-cream);
-            background-image: 
-                radial-gradient(at 10% 10%, rgba(219, 234, 254, 0.6) 0px, transparent 50%),
-                radial-gradient(at 90% 90%, rgba(243, 238, 226, 0.8) 0px, transparent 50%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-dark);
-            line-height: 1.75;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .letter-card {
-            background: var(--card-bg);
-            max-width: 540px;
-            width: 100%;
-            border-radius: 24px;
-            padding: 44px 36px;
-            box-shadow: 
-                0 20px 40px -15px rgba(30, 58, 138, 0.08),
-                0 0 1px 1px rgba(29, 78, 216, 0.06);
-            position: relative;
-            overflow: hidden;
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.2s, color 0.2s;
+    }
 
-        .letter-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, #60A5FA, #1D4ED8);
-        }
+    .ig-container {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      background: var(--bg-app);
+      min-height: 100vh;
+    }
 
-        .header-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--soft-blue);
-            border: 1px solid var(--border-blue);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            color: var(--accent-blue);
-        }
+    /* Header */
+    .ig-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        .letter-body p {
-            font-size: 16px;
-            margin-bottom: 18px;
-            color: var(--text-dark);
-            opacity: 0;
-            animation: fadeIn 0.6s ease-out forwards;
-        }
+    .ig-user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .letter-body p:nth-child(1) { animation-delay: 0.15s; }
-        .letter-body p:nth-child(2) { animation-delay: 0.3s; }
-        .letter-body p:nth-child(3) { animation-delay: 0.45s; }
-        .letter-body p:nth-child(4) { animation-delay: 0.6s; }
-        .letter-body p:nth-child(5) { animation-delay: 0.75s; margin-bottom: 0; }
+    .ig-avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-        .highlight {
-            color: var(--accent-blue);
-            font-weight: 500;
-        }
+    .ig-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-app);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 2px solid var(--bg-app);
+    }
 
-        .divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-blue), transparent);
-            margin: 26px 0;
-        }
+    .ig-user-meta h1 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .footer-note {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text-muted);
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-style: italic;
-            font-size: 16px;
-        }
+    .ig-user-meta span {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: block;
+    }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    .ig-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .ig-search {
+      background: var(--bg-incoming);
+      border: none;
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      width: 170px;
+      transition: width 0.2s;
+    }
 
-        @media (max-width: 480px) {
-            .letter-card {
-                padding: 32px 24px;
-                border-radius: 20px;
-            }
-            .letter-body p {
-                font-size: 15px;
-            }
-        }
-    </style>
+    .ig-search:focus {
+      width: 220px;
+    }
+
+    .ig-btn {
+      background: var(--bg-incoming);
+      border: none;
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: opacity 0.15s;
+    }
+
+    .ig-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Chat Area */
+    .ig-chat {
+      flex: 1;
+      padding: 16px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ig-profile-banner {
+      text-align: center;
+      padding: 24px 16px 28px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .ig-profile-banner .big-avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--bg-incoming);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+
+    .ig-profile-banner h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ig-profile-banner p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .ig-stats {
+      display: inline-flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 16px;
+    }
+
+    /* Date separator */
+    .ig-date-divider {
+      text-align: center;
+      margin: 18px 0 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* System events */
+    .ig-system-msg {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 8px auto;
+      max-width: 80%;
+      line-height: 1.4;
+    }
+
+    /* Message rows */
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+      position: relative;
+    }
+
+    .msg-row.outgoing {
+      justify-content: flex-end;
+    }
+
+    .msg-row.incoming {
+      justify-content: flex-start;
+    }
+
+    .msg-row.has-reaction {
+      margin-bottom: 14px;
+    }
+
+    .msg-mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-incoming);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .msg-mini-avatar.hidden {
+      visibility: hidden;
+    }
+
+    .msg-stack {
+      display: flex;
+      flex-direction: column;
+      max-width: 72%;
+      position: relative;
+    }
+
+    .msg-row.outgoing .msg-stack {
+      align-items: flex-end;
+    }
+
+    .msg-row.incoming .msg-stack {
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 22px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      position: relative;
+    }
+
+    .msg-row.incoming .msg-bubble {
+      background: var(--bg-incoming);
+      color: var(--text-incoming);
+      border-bottom-left-radius: 6px;
+    }
+
+    .msg-row.outgoing .msg-bubble {
+      background: var(--bg-outgoing);
+      color: var(--text-outgoing);
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg-bubble a {
+      color: inherit;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .edited-tag {
+      font-size: 11px;
+      opacity: 0.72;
+      margin-left: 6px;
+    }
+
+    /* Media & Shared Reels/Posts */
+    .msg-media {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      max-width: 280px;
+    }
+
+    .msg-media img,
+    .msg-media video {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .shared-card {
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 10px 14px;
+      max-width: 300px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .shared-card-header {
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+    }
+
+    .shared-card-body {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+    }
+
+    .shared-card-link {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0095f6;
+      text-decoration: none;
+    }
+
+    .shared-card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Reactions */
+    .msg-reactions {
+      position: absolute;
+      bottom: -12px;
+      background: var(--reaction-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2px 7px;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      z-index: 5;
+    }
+
+    .msg-row.outgoing .msg-reactions {
+      right: 10px;
+    }
+
+    .msg-row.incoming .msg-reactions {
+      left: 10px;
+    }
+
+    /* Timestamp tooltip / subtle label */
+    .msg-time {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      padding: 0 6px;
+      display: none;
+    }
+
+    .msg-row:hover .msg-time,
+    body.show-times .msg-time {
+      display: block;
+    }
+
+    /* Footer bar */
+    .ig-footer {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg-app);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ig-fake-input {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hidden-msg {
+      display: none !important;
+    }
+
+    #loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .ig-container {
+        border: none;
+      }
+      .msg-stack {
+        max-width: 82%;
+      }
+      .ig-search {
+        width: 120px;
+      }
+      .ig-search:focus {
+        width: 150px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <main class="letter-card">
-        <div class="header-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
+  <div class="ig-container">
+    <header class="ig-header">
+      <div class="ig-user-info">
+        <div class="ig-avatar-ring">
+          <div class="ig-avatar">💙</div>
         </div>
-
-        <div class="letter-body">
-            <p>Oxirgi payt oʻzi gʻalatiroq boʻpqoganman, eʼtibor bermesiz.</p>
-            
-            <p>Oʻzimam tushunolmayapman, aslida ogʻirbosiq kamgap odamman.</p>
-            
-            <p>Lekin sizga yozganda oʻzimi qulayroq his qiganim uchun oshirvordim, u toʻliq ham oshiqligim tufayli emas.</p>
-            
-            <p>Lekin baribir shuncha eʼtibor qiganizga <span class="highlight">rahmat</span> degandim. Ha meni asl harakterimi hali bilmesiz, yomonman deganimas bu gap.</p>
-            
-            <p>Hoziram uxlamoqchiman, rejimim buzilib hayotimga taʼsir qildi, psixologiya ham. Agar turganimda yozgan bosez qilaman shiringuruch, boʻmasa bilgan narsami eplab ketaman.</p>
+        <div class="ig-user-meta">
+          <h1>💙 <span style="font-weight:400; color:var(--text-secondary); font-size:13px;">• iroda_murodvnaa</span></h1>
+          <span id="chat-subtitle">Instagram Direct Arxivi</span>
         </div>
+      </div>
 
-        <div class="divider"></div>
+      <div class="ig-actions">
+        <input type="text" id="searchInput" class="ig-search" placeholder="Xabarlardan qidirish..." />
+        <button class="ig-btn" id="toggleOrderBtn" title="Tartibni almashtirish (Eski ↔ Yangi)">⇅</button>
+        <button class="ig-btn" id="toggleTimeBtn" title="Vaqtlarni koʻrsatish/yashirish">🕒</button>
+        <button class="ig-btn" id="toggleThemeBtn" title="Tungi / Yorugʻ rejim">🌙</button>
+      </div>
+    </header>
 
-        <div class="footer-note">
-            <span>Samimiyat bilan...</span>
-            <span>✦</span>
-        </div>
+    <main class="ig-chat" id="chatContainer">
+      <div id="loading">Xabarlar yuklanmoqda...</div>
     </main>
 
-</body>
-</html>
+    <footer class="ig-footer">
+      <div class="ig-fake-input">
+        <span>Arxivlangan suhbat (faqat oʻqish uchun)</span>
+        <span>❤️ 😂 👍</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let allMessages = [];
+    let chronological = true; // true = pastdan tepaga (eski -> yangi), false = asl fayl tartibi
+
+    function isSystemMessage(text) {
+      if (!text) return false;
+      const patterns = [
+        /changed the theme to/i,
+        /set your nickname to/i,
+        /cleared your nickname/i,
+        /started a video chat/i,
+        /video chat ended/i,
+        /started an audio call/i,
+        /audio call ended/i,
+        /missed a video chat/i,
+        /^Reacted .+ to your message/i,
+        /^Liked a message$/i
+      ];
+      return patterns.some((p) => p.test(text.trim()));
+    }
+
+    function parseExportHTML(htmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, "text/html");
+      const blocks = Array.from(doc.querySelectorAll("main > div.pam"));
+      const parsed = [];
+
+      blocks.forEach((block) => {
+        const h2 = block.querySelector("h2");
+        const sender = h2 ? h2.textContent.trim() : "";
+        // "Nickname" = Siz (foydalanuvchi), "💙" = Suhbatdosh
+        const isOutgoing = sender === "Nickname";
+
+        const timeEl = block.querySelector("div._a6-o");
+        const timestamp = timeEl ? timeEl.textContent.trim() : "";
+
+        const contentWrapper = block.querySelector("div._a6-p > div");
+        if (!contentWrapper) return;
+
+        const subDivs = Array.from(contentWrapper.children);
+        const mainText = subDivs[1] ? subDivs[1].innerText.trim() : "";
+
+        // Shared Reel / Post / GIF / Profile link
+        let shared = null;
+        if (subDivs[2] && subDivs[2].textContent.trim()) {
+          const innerDivs = subDivs[2].querySelectorAll("div > div");
+          const linkEl = subDivs[2].querySelector("a");
+          const href = linkEl ? linkEl.getAttribute("href") : "";
+          const rawLines = subDivs[2].innerText
+            .split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          shared = {
+            href,
+            lines: rawLines
+          };
+        }
+
+        // Rasmlar va videolar
+        const images = Array.from(block.querySelectorAll("img"))
+          .map((img) => img.getAttribute("src"))
+          .filter(Boolean);
+
+        const videos = Array.from(block.querySelectorAll("video"))
+          .map((v) => v.getAttribute("src"))
+          .filter(Boolean);
+
+        // Reaksiyalar
+        const reactionItems = Array.from(block.querySelectorAll("ul._a6-q li span")).map((sp) =>
+          sp.textContent.trim()
+        );
+
+        // Bo'sh xabarlarni o'tkazib yuborish
+        if (!mainText && !shared && images.length === 0 && videos.length === 0 && reactionItems.length === 0) {
+          return;
+        }
+
+        // "Reacted ... to your message" kabi ortiqcha tizim xabarlarini soddalashtirish
+        const system = isSystemMessage(mainText) && !shared && images.length === 0 && videos.length === 0;
+
+        parsed.push({
+          sender,
+          isOutgoing,
+          timestamp,
+          text: mainText,
+          shared,
+          images,
+          videos,
+          reactions: reactionItems,
+          isSystem: system
+        });
+      });
+
+      return parsed;
+    }
+
+    function formatReactions(list) {
+      return list
+        .map((r) => r.replace("Nickname", "Siz").replace("💙", "💙"))
+        .join(" ");
+    }
+
+    function renderChat() {
+      const container = document.getElementById("chatContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      const list = chronological ? [...allMessages].reverse() : [...allMessages];
+
+      // Banner
+      const banner = document.createElement("div");
+      banner.className = "ig-profile-banner";
+      banner.innerHTML = `
+        <div class="big-avatar">💙</div>
+        <h2>💙 (iroda_murodvnaa)</h2>
+        <p>Instagram Direct • Shaxsiy yozishmalar arxivi</p>
+        <div class="ig-stats">
+          <span>💬 ${allMessages.length} ta xabar</span>
+          <span>👤 Siz: Nickname</span>
+        </div>
+      `;
+      container.appendChild(banner);
+
+      let lastDate = "";
+
+      list.forEach((msg, index) => {
+        // Qidiruv filtri
+        const searchable = `${msg.text} ${msg.shared ? msg.shared.lines.join(" ") : ""} ${msg.timestamp}`.toLowerCase();
+        if (query && !searchable.includes(query)) return;
+
+        // Sana ajratkich (masalan: "Dekabr 08, 2026")
+        const datePart = msg.timestamp.split(" 2026 ")[0] ? msg.timestamp.split(" 2026 ")[0] + " 2026" : msg.timestamp;
+        if (datePart && datePart !== lastDate) {
+          const divider = document.createElement("div");
+          divider.className = "ig-date-divider";
+          divider.textContent = datePart;
+          container.appendChild(divider);
+          lastDate = datePart;
+        }
+
+        // Tizim xabarlari (tema o'zgarishi, video qo'ng'iroq va h.k.)
+        if (msg.isSystem) {
+          // "Reacted ... to your message" larni yashiramiz, chunki reaksiya xabarning o'zida ko'rinadi
+          if (/^Reacted .+ to your message/i.test(msg.text) || /^Liked a message$/i.test(msg.text)) {
+            return;
+          }
+          const sys = document.createElement("div");
+          sys.className = "ig-system-msg";
+          sys.textContent = `${msg.isOutgoing ? "Siz" : "💙"}: ${msg.text} • ${msg.timestamp.split(" 2026 ")[1] || ""}`;
+          container.appendChild(sys);
+          return;
+        }
+
+        const nextMsg = list[index + 1];
+        const showAvatar = !msg.isOutgoing && (!nextMsg || nextMsg.isOutgoing || nextMsg.isSystem);
+
+        const row = document.createElement("div");
+        row.className = `msg-row ${msg.isOutgoing ? "outgoing" : "incoming"} ${msg.reactions.length ? "has-reaction" : ""}`;
+
+        if (!msg.isOutgoing) {
+          const av = document.createElement("div");
+          av.className = `msg-mini-avatar ${showAvatar ? "" : "hidden"}`;
+          av.textContent = "💙";
+          row.appendChild(av);
+        }
+
+        const stack = document.createElement("div");
+        stack.className = "msg-stack";
+
+        // 1. Rasm yoki Video
+        if (msg.images.length > 0 || msg.videos.length > 0) {
+          msg.images.forEach((src) => {
+            const mediaBox = document.createElement("div");
+            mediaBox.className = "msg-media";
+            mediaBox.innerHTML = `<a href="${src}" target="_blank"><img src="${src}" alt="Rasm" loading="lazy" /></a>`;
+            stack.appendChild(mediaBox);
+          });
+          msg.videos.forEach((src) => {
+            const mediaBox = document.createElement("div");
+            mediaBox.className = "msg-media";
+            mediaBox.innerHTML = `<video src="${src}" controls preload="metadata"></video>`;
+            stack.appendChild(mediaBox);
+          });
+        }
+
+        // 2. Matnli xabar
+        if (msg.text && msg.text !== "Siz biriktirma yubordingiz." && !msg.text.endsWith("sizga biriktirma yubordi.")) {
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+          let cleanText = msg.text;
+          let isEdited = false;
+          if (cleanText.endsWith("(edited)")) {
+            cleanText = cleanText.replace(/\(edited\)$/, "").trim();
+            isEdited = true;
+          }
+          bubble.textContent = cleanText;
+          if (isEdited) {
+            const ed = document.createElement("span");
+            ed.className = "edited-tag";
+            ed.textContent = "(tahrirlangan)";
+            bubble.appendChild(ed);
+          }
+          stack.appendChild(bubble);
+        }
+
+        // 3. Ulashilgan Reel / Post / GIF / Profil
+        if (msg.shared) {
+          const isGif = msg.shared.href && msg.shared.href.includes("giphy.com");
+          if (isGif) {
+            const gifBox = document.createElement("div");
+            gifBox.className = "msg-media";
+            gifBox.innerHTML = `<img src="${msg.shared.href}" alt="GIF" loading="lazy" />`;
+            stack.appendChild(gifBox);
+          } else {
+            const card = document.createElement("div");
+            card.className = "shared-card";
+            const filteredLines = msg.shared.lines.filter((l) => !l.startsWith("http"));
+            const author = filteredLines.length > 1 ? filteredLines[filteredLines.length - 1] : filteredLines[0] || "Instagram";
+            const caption = filteredLines.length > 1 ? filteredLines.slice(0, -1).join("\n") : "";
+
+            card.
